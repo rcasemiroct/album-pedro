@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Álbum do Pedro" />
+<meta name="theme-color" content="#0a7d3c" />
+<title>Álbum da Copa 2026 do Pedro — V2</title>
+<style>
+/* ============================================================
+   ÁLBUM DA COPA 2026 DO PEDRO — V2
+   App single-file: HTML + CSS + JavaScript puro.
+   Sem React, sem build, sem CDN. Funciona offline.
+   Cores: verde, azul, amarelo e branco.
+   ============================================================ */
+
+:root{
+  --verde:#0a7d3c;
+  --verde-claro:#e6f6ec;
+  --verde-borda:#bfe6cd;
+  --azul:#1366d6;
+  --azul-claro:#e7f0fd;
+  --amarelo:#ffcf2e;
+  --amarelo-claro:#fff7d6;
+  --branco:#ffffff;
+  --fundo:#f4f8f5;
+  --texto:#16321f;
+  --texto-suave:#5c7065;
+  --vermelho:#d4342a;
+  --borda:#e2eae4;
+  --sombra:0 2px 10px rgba(16,60,30,.08);
+  --raio:18px;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+
+html,body{margin:0;padding:0;}
+
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--fundo);
+  color:var(--texto);
+  font-size:17px;
+  line-height:1.45;
+  -webkit-text-size-adjust:100%;
+  padding:14px;
+  padding-bottom:60px;
+}
+
+.wrap{max-width:1100px;margin:0 auto;}
+
+h1,h2,h3{margin:0;line-height:1.15;}
+p{margin:0;}
+
+.card{
+  background:var(--branco);
+  border:1px solid var(--borda);
+  border-radius:var(--raio);
+  box-shadow:var(--sombra);
+  padding:16px;
+  margin-bottom:14px;
+}
+
+.section-title{
+  font-size:1.25rem;
+  font-weight:800;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:4px;
+}
+.section-sub{color:var(--texto-suave);font-size:.95rem;margin-bottom:10px;}
+
+/* ---------- Cabeçalho ---------- */
+.header{
+  background:linear-gradient(120deg,var(--verde),#0fa24f);
+  color:#fff;
+  border:none;
+}
+.header h1{font-size:1.7rem;font-weight:900;letter-spacing:-.5px;}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.2);
+  border-radius:999px;padding:4px 12px;
+  font-weight:700;font-size:.85rem;margin-bottom:8px;
+}
+.header p{color:rgba(255,255,255,.92);margin-top:6px;font-size:.98rem;}
+.aviso{
+  margin-top:10px;font-size:.82rem;
+  background:rgba(0,0,0,.14);border-radius:12px;padding:8px 12px;
+}
+
+/* ---------- Botões ---------- */
+button, .btn{
+  font-family:inherit;font-size:1rem;font-weight:700;
+  border:none;border-radius:14px;
+  padding:12px 16px;min-height:48px;
+  cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  transition:transform .05s ease, filter .15s ease;
+  background:var(--branco);color:var(--texto);
+  border:1px solid var(--borda);
+}
+button:active,.btn:active{transform:scale(.97);}
+.btn-verde{background:var(--verde);color:#fff;border-color:var(--verde);}
+.btn-azul{background:var(--azul);color:#fff;border-color:var(--azul);}
+.btn-amarelo{background:var(--amarelo);color:#5a4500;border-color:var(--amarelo);}
+.btn-vermelho{background:var(--vermelho);color:#fff;border-color:var(--vermelho);}
+.btn-ghost{background:var(--branco);}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;}
+button:disabled{opacity:.45;cursor:not-allowed;}
+
+/* ---------- Inputs ---------- */
+input[type=text], select, textarea{
+  font-family:inherit;font-size:1rem;
+  width:100%;
+  border:1px solid var(--borda);
+  border-radius:14px;
+  padding:12px 14px;
+  background:#fff;color:var(--texto);
+  outline:none;
+}
+input[type=text]:focus, select:focus, textarea:focus{
+  border-color:var(--verde);box-shadow:0 0 0 3px var(--verde-claro);
+}
+textarea{min-height:90px;resize:vertical;line-height:1.4;}
+label.field{display:block;font-weight:700;margin-bottom:6px;font-size:.95rem;}
+
+/* ---------- Stats ---------- */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+.stat{
+  background:#fff;border:1px solid var(--borda);border-radius:14px;
+  padding:12px 14px;
+}
+.stat .lbl{color:var(--texto-suave);font-size:.85rem;font-weight:700;display:flex;align-items:center;gap:6px;}
+.stat .val{font-size:1.9rem;font-weight:900;margin-top:2px;}
+
+/* ---------- Barra de progresso ---------- */
+.progress-outer{height:18px;background:var(--verde-claro);border-radius:999px;overflow:hidden;border:1px solid var(--verde-borda);}
+.progress-inner{height:100%;background:linear-gradient(90deg,var(--verde),#19b65f);border-radius:999px;transition:width .3s ease;}
+.progress-line{display:flex;justify-content:space-between;font-weight:700;margin-bottom:8px;font-size:.95rem;}
+.missao{margin-top:12px;background:var(--amarelo-claro);border:1px solid #f3e08a;border-radius:14px;padding:10px 14px;font-weight:700;}
+
+/* ---------- Listas texto ---------- */
+.txt-list{font-size:.9rem;color:var(--texto-suave);word-break:break-word;max-height:120px;overflow:auto;
+  background:var(--fundo);border-radius:12px;padding:10px;border:1px solid var(--borda);}
+
+/* ---------- Tabela mapa ---------- */
+.tbl-wrap{overflow:auto;border:1px solid var(--borda);border-radius:14px;max-height:520px;}
+table{width:100%;border-collapse:collapse;font-size:.92rem;}
+th{position:sticky;top:0;background:var(--verde-claro);color:var(--verde);text-align:left;padding:10px;font-weight:800;z-index:2;}
+td{padding:10px;border-top:1px solid var(--borda);}
+tr.row{cursor:pointer;}
+tr.row:active{background:var(--verde-claro);}
+.mini-bar{height:10px;background:var(--verde-claro);border-radius:999px;overflow:hidden;min-width:80px;flex:1;}
+.mini-bar > div{height:100%;background:var(--verde);border-radius:999px;}
+.bar-cell{display:flex;align-items:center;gap:8px;}
+
+/* ---------- Filtros ---------- */
+.filtros{display:grid;grid-template-columns:1fr;gap:10px;}
+
+/* ---------- Grid de figurinhas ---------- */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.grid.compact{grid-template-columns:repeat(3,1fr);gap:8px;}
+.fig{
+  background:#fff;border:2px solid var(--borda);border-radius:16px;
+  padding:10px;display:flex;flex-direction:column;gap:8px;
+}
+.fig.owned{border-color:var(--verde);background:var(--verde-claro);}
+.fig .top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;}
+.fig .code{font-size:1.5rem;font-weight:900;line-height:1;}
+.fig .team{font-size:.78rem;color:var(--texto-suave);font-weight:700;margin-top:3px;}
+.fig .art{
+  aspect-ratio:3/4;border-radius:12px;background:linear-gradient(135deg,#eef3f0,#dde7e0);
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;border:1px solid var(--borda);
+}
+.fig .art .emo{font-size:2.4rem;}
+.fig .art .nm{font-size:.78rem;font-weight:700;margin-top:4px;}
+.fig .art .tp{font-size:.7rem;color:var(--texto-suave);}
+.star{background:#f1f3f1;color:#b9bdb9;border:none;border-radius:999px;width:38px;height:38px;min-height:38px;font-size:1.1rem;padding:0;}
+.star.on{background:var(--amarelo-claro);color:#d8a400;}
+.dup-row{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--borda);border-radius:12px;padding:4px;}
+.dup-row .dup-val{text-align:center;}
+.dup-row .dup-val .n{font-size:1.2rem;font-weight:900;}
+.dup-row .dup-val .l{font-size:.65rem;color:var(--texto-suave);}
+.dup-btn{width:42px;height:42px;min-height:42px;border-radius:10px;background:var(--fundo);font-size:1.3rem;padding:0;}
+
+/* Compacto */
+.fig.mini{padding:8px;cursor:pointer;gap:2px;}
+.fig.mini .code{font-size:1.1rem;}
+.fig.mini .team{font-size:.68rem;}
+
+/* ---------- Resultado pacotinho / trocas ---------- */
+.result{background:var(--azul-claro);border:1px solid #bcd4f6;border-radius:14px;padding:12px;margin-top:10px;}
+.result h4{margin:0 0 4px;font-size:1rem;}
+.chip-line{font-size:.9rem;margin:4px 0;word-break:break-word;}
+.ok{color:var(--verde);font-weight:800;}
+.warn{color:#b46a00;font-weight:800;}
+.bad{color:var(--vermelho);font-weight:800;}
+
+/* ---------- Toast / Modal ---------- */
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%);
+  background:var(--texto);color:#fff;padding:12px 18px;border-radius:14px;
+  font-weight:700;z-index:200;box-shadow:0 6px 20px rgba(0,0,0,.25);
+  max-width:90%;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.toast.show{opacity:1;}
+.overlay{
+  position:fixed;inset:0;background:rgba(10,30,18,.55);
+  display:none;align-items:center;justify-content:center;padding:16px;z-index:150;
+}
+.overlay.show{display:flex;}
+.modal{background:#fff;border-radius:20px;padding:20px;max-width:460px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.3);}
+.modal h3{font-size:1.4rem;margin-bottom:8px;}
+.modal p{color:var(--texto-suave);margin-bottom:14px;}
+.modal textarea{font-size:.8rem;min-height:120px;}
+
+.last-change{font-size:.8rem;color:var(--texto-suave);margin-top:6px;}
+
+/* ---------- Responsivo ---------- */
+@media(min-width:680px){
+  body{padding:22px;}
+  .stats{grid-template-columns:repeat(3,1fr);}
+  .filtros{grid-template-columns:2fr 1fr 1fr;}
+  .grid{grid-template-columns:repeat(4,1fr);}
+  .grid.compact{grid-template-columns:repeat(6,1fr);}
+  .header h1{font-size:2.2rem;}
+}
+@media(min-width:1000px){
+  .stats{grid-template-columns:repeat(6,1fr);}
+  .grid{grid-template-columns:repeat(5,1fr);}
+  .grid.compact{grid-template-columns:repeat(8,1fr);}
+}
+.two-col{display:grid;grid-template-columns:1fr;gap:14px;}
+@media(min-width:680px){.two-col{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ CABEÇALHO ============ -->
+  <header class="card header">
+    <div class="badge">🏆 Álbum da Copa 2026 do Pedro — V2</div>
+    <h1>Rumo às 980 figurinhas</h1>
+    <p>Controle o que o Pedro tem, o que falta e as repetidas para trocar.</p>
+    <div class="aviso">💾 Salvo automaticamente neste navegador. Faça backup antes de trocar de aparelho.</div>
+    <div class="last-change" id="lastChange"></div>
+  </header>
+
+  <!-- ============ DASHBOARD ============ -->
+  <section class="stats" id="stats"></section>
+
+  <div class="card">
+    <div class="progress-line">
+      <span>Progresso do álbum</span>
+      <span id="progressTxt">0 de 980</span>
+    </div>
+    <div class="progress-outer"><div class="progress-inner" id="progressBar" style="width:0%"></div></div>
+    <div class="missao" id="missao">Vamos começar! Marque as primeiras figurinhas.</div>
+  </div>
+
+  <!-- ============ LISTAS / BACKUP RÁPIDO ============ -->
+  <div class="two-col">
+    <div class="card">
+      <div class="section-title">📝 Faltam</div>
+      <div class="txt-list" id="missingList">—</div>
+      <div class="btn-row" style="margin-top:10px">
+        <button class="btn-azul" data-action="copy-missing">Copiar faltantes</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title">🎁 Repetidas (para trocar)</div>
+      <div class="txt-list" id="dupList">—</div>
+      <div class="btn-row" style="margin-top:10px">
+        <button class="btn-azul" data-action="copy-dups">Copiar repetidas</button>
+        <button class="btn-ghost" data-action="copy-summary">Copiar resumo completo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ BACKUP ============ -->
+  <div class="card">
+    <div class="section-title">🔐 Backup e restauração</div>
+    <div class="section-sub">O backup leve guarda só o progresso (sem foto). Salve o texto no Apple Notes.</div>
+    <div class="btn-row">
+      <button class="btn-verde" data-action="export-backup">Gerar backup (texto)</button>
+      <button class="btn-ghost" data-action="export-file">Baixar arquivo JSON</button>
+      <label class="btn btn-ghost" style="cursor:pointer">Importar arquivo JSON
+        <input type="file" id="importFile" accept="application/json,.json,.txt" style="display:none" />
+      </label>
+      <button class="btn-vermelho" data-action="ask-reset">Zerar álbum</button>
+      <button class="btn-amarelo" id="undoBtn" data-action="undo" disabled>↩️ Desfazer última ação</button>
+    </div>
+
+    <div id="backupBox" style="display:none;margin-top:12px">
+      <label class="field">Texto do backup — selecione tudo e copie:</label>
+      <textarea id="backupText" readonly></textarea>
+      <div class="btn-row" style="margin-top:8px">
+        <button class="btn-verde" data-action="copy-backup">Copiar backup</button>
+        <button class="btn-ghost" data-action="hide-backup">Esconder</button>
+      </div>
+    </div>
+
+    <div style="margin-top:14px">
+      <label class="field" for="restoreText">Restaurar colando o texto do backup:</label>
+      <textarea id="restoreText" placeholder="Cole aqui o backup salvo (formatos novos e antigos funcionam)"></textarea>
+      <div class="btn-row" style="margin-top:8px">
+        <button class="btn-azul" data-action="restore-text">Restaurar backup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MODO PACOTINHO ============ -->
+  <div class="card">
+    <div class="section-title">📦 Modo Pacotinho</div>
+    <div class="section-sub">Cole ou digite os códigos do pacotinho. Exemplos: <b>BRA5, BRA 7, FRA12</b> · <b>BRA: 5, 7, 19</b> · <b>FWC: 1, 3, 4</b> · <b>POR 16</b></div>
+    <textarea id="packetInput" placeholder="Ex.: BRA 5, 7, 19   FWC: 1 3 4   FRA12"></textarea>
+    <div class="btn-row" style="margin-top:8px">
+      <button class="btn-verde" data-action="process-packet">Processar pacotinho</button>
+      <button class="btn-ghost" data-action="clear-packet">Limpar</button>
+    </div>
+    <div id="packetResult"></div>
+  </div>
+
+  <!-- ============ COMPARADOR DE TROCAS ============ -->
+  <div class="card">
+    <div class="section-title">🤝 Comparador de Trocas</div>
+    <div class="section-sub">Compare o álbum do Pedro com o de um amigo e gere a mensagem pronta para o WhatsApp.</div>
+    <div class="two-col">
+      <div>
+        <label class="field" for="friendNeeds">Figurinhas que o amigo PRECISA</label>
+        <textarea id="friendNeeds" placeholder="Ex.: BRA 5, 7   FWC: 3"></textarea>
+      </div>
+      <div>
+        <label class="field" for="friendOffers">Figurinhas que o amigo TEM para oferecer</label>
+        <textarea id="friendOffers" placeholder="Ex.: ARG 10   POR 16"></textarea>
+      </div>
+    </div>
+    <div class="btn-row" style="margin-top:8px">
+      <button class="btn-verde" data-action="compare-trade">Comparar trocas</button>
+      <button class="btn-ghost" data-action="clear-trade">Limpar</button>
+    </div>
+    <div id="tradeResult"></div>
+  </div>
+
+  <!-- ============ MAPA DO ÁLBUM ============ -->
+  <div class="card">
+    <div class="section-title">🗺️ Mapa do Álbum</div>
+    <div class="section-sub">Seleções com menos figurinhas aparecem primeiro. Toque numa linha para ver o que falta.</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Seleção</th><th>Pág.</th><th>Progresso</th><th>Tenho</th><th>Faltam</th></tr>
+        </thead>
+        <tbody id="mapBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ============ FILTROS + GRID ============ -->
+  <div class="card">
+    <div class="filtros">
+      <input type="text" id="search" placeholder="🔎 Buscar por código, país ou tipo" />
+      <select id="teamFilter"></select>
+      <select id="statusFilter">
+        <option value="todos">Todas</option>
+        <option value="tenho">Tenho</option>
+        <option value="faltam">Faltam</option>
+        <option value="repetidas">Repetidas</option>
+        <option value="especiais">Especiais</option>
+        <option value="favoritas">Favoritas</option>
+      </select>
+    </div>
+    <div class="btn-row" style="margin-top:10px">
+      <button class="btn-verde" data-action="mark-visible">✓ Marcar visíveis como "tenho"</button>
+      <button class="btn-ghost" id="modeBtn" data-action="toggle-compact">⚡ Modo rápido</button>
+      <span id="countInfo" style="align-self:center;color:var(--texto-suave);font-size:.9rem"></span>
+    </div>
+  </div>
+
+  <main class="grid" id="grid"></main>
+  <div id="emptyState" class="card" style="display:none;text-align:center;padding:40px">
+    <div style="font-size:3rem">🔎</div>
+    <h2 style="font-weight:900">Nenhuma figurinha encontrada</h2>
+    <p style="color:var(--texto-suave);margin-top:6px">Tente limpar a busca ou trocar o filtro.</p>
+  </div>
+
+</div>
+
+<!-- Toast e modais -->
+<div class="toast" id="toast"></div>
+
+<div class="overlay" id="confirmOverlay">
+  <div class="modal">
+    <h3 id="confirmTitle">Tem certeza?</h3>
+    <p id="confirmMsg"></p>
+    <div class="btn-row" style="justify-content:flex-end">
+      <button class="btn-ghost" data-action="cancel-confirm">Cancelar</button>
+      <button class="btn-vermelho" id="confirmOk">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="copyOverlay">
+  <div class="modal">
+    <h3>📋 Copiar manualmente</h3>
+    <p>O navegador não deixou copiar sozinho. Toque no texto, selecione tudo e use "Copiar".</p>
+    <textarea id="copyFallbackText" readonly></textarea>
+    <div class="btn-row" style="justify-content:flex-end;margin-top:10px">
+      <button class="btn-verde" data-action="close-copy">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   1) DADOS DO ÁLBUM
+   ============================================================ */
+
+// [nome, prefixo, página, bandeira]
+const TEAMS = [
+  ["México","MEX",8,"🇲🇽"],["África do Sul","RSA",10,"🇿🇦"],["Coreia do Sul","KOR",12,"🇰🇷"],
+  ["Rep. Tcheca","CZE",14,"🇨🇿"],["Canadá","CAN",16,"🇨🇦"],["Bósnia","BIH",18,"🇧🇦"],
+  ["Catar","QAT",20,"🇶🇦"],["Suíça","SUI",22,"🇨🇭"],["Brasil","BRA",24,"🇧🇷"],
+  ["Marrocos","MAR",26,"🇲🇦"],["Haiti","HAI",28,"🇭🇹"],["Escócia","SCO",30,"🏴"],
+  ["Estados Unidos","USA",32,"🇺🇸"],["Paraguai","PAR",34,"🇵🇾"],["Austrália","AUS",36,"🇦🇺"],
+  ["Turquia","TUR",38,"🇹🇷"],["Alemanha","GER",40,"🇩🇪"],["Curaçao","CUW",42,"🇨🇼"],
+  ["Costa do Marfim","CIV",44,"🇨🇮"],["Equador","ECU",46,"🇪🇨"],["Holanda","NED",48,"🇳🇱"],
+  ["Japão","JPN",50,"🇯🇵"],["Suécia","SWE",52,"🇸🇪"],["Tunísia","TUN",54,"🇹🇳"],
+  ["Bélgica","BEL",58,"🇧🇪"],["Egito","EGY",60,"🇪🇬"],["Irã","IRN",62,"🇮🇷"],
+  ["Nova Zelândia","NZL",64,"🇳🇿"],["Espanha","ESP",66,"🇪🇸"],["Cabo Verde","CPV",68,"🇨🇻"],
+  ["Arábia Saudita","KSA",70,"🇸🇦"],["Uruguai","URU",72,"🇺🇾"],["França","FRA",74,"🇫🇷"],
+  ["Senegal","SEN",76,"🇸🇳"],["Iraque","IRQ",78,"🇮🇶"],["Noruega","NOR",80,"🇳🇴"],
+  ["Argentina","ARG",82,"🇦🇷"],["Argélia","ALG",84,"🇩🇿"],["Áustria","AUT",86,"🇦🇹"],
+  ["Jordânia","JOR",88,"🇯🇴"],["Portugal","POR",90,"🇵🇹"],["Congo","COD",92,"🇨🇩"],
+  ["Uzbequistão","UZB",94,"🇺🇿"],["Colômbia","COL",96,"🇨🇴"],["Inglaterra","ENG",98,"🏴"],
+  ["Croácia","CRO",100,"🇭🇷"],["Gana","GHA",102,"🇬🇭"],["Panamá","PAN",104,"🇵🇦"],
+];
+
+const FWC_NAMES = {
+  "00":"Panini Logo", FWC1:"Emblema oficial 1", FWC2:"Emblema oficial 2", FWC3:"Mascotes oficiais",
+  FWC4:"Slogan oficial", FWC5:"Bola oficial", FWC6:"País-sede: Canadá", FWC7:"País-sede: México",
+  FWC8:"País-sede: Estados Unidos", FWC9:"Cidade-sede 1", FWC10:"Cidade-sede 2", FWC11:"Cidade-sede 3",
+  FWC12:"Cidade-sede 4", FWC13:"Cidade-sede 5", FWC14:"Cidade-sede 6", FWC15:"Cidade-sede 7",
+  FWC16:"Cidade-sede 8", FWC17:"FIFA World Cup History 1", FWC18:"FIFA World Cup History 2",
+  FWC19:"FIFA World Cup History 3",
+};
+
+// Mapas auxiliares
+const FLAG_BY_TEAM = {"FIFA World Cup":"🏆"};
+const PAGE_BY_TEAM = {};
+const PREFIX_BY_TEAM = {};
+const TEAM_BY_PREFIX = {"FWC":"FIFA World Cup"};
+TEAMS.forEach(([name,prefix,page,flag])=>{
+  FLAG_BY_TEAM[name]=flag; PAGE_BY_TEAM[name]=page;
+  PREFIX_BY_TEAM[name]=prefix; TEAM_BY_PREFIX[prefix]=name;
+});
+
+// Prefixos válidos para o parser (times + FWC)
+const KNOWN_PREFIXES = new Set([...TEAMS.map(t=>t[1]),"FWC"]);
+
+// Constrói o álbum base com as 980 figurinhas
+function buildInitialAlbum(){
+  const list=[];
+  // Abertura: 00 + FWC1..FWC19 (todas especiais)
+  ["00",...Array.from({length:19},(_,i)=>"FWC"+(i+1))].forEach(code=>{
+    const isMuseu = code==="FWC17"||code==="FWC18"||code==="FWC19";
+    list.push({
+      code, team:"FIFA World Cup", prefix:"FWC",
+      shortNum: code==="00" ? "00" : code.slice(3),
+      sortNum: code==="00" ? 0 : Number(code.slice(3)),
+      name: FWC_NAMES[code]||code,
+      type: code==="00" ? "Página inicial" : (isMuseu ? "Museu" : "Especial"),
+      special:true, owned:false, duplicates:0, favorite:false, notes:"",
+    });
+  });
+  // 48 seleções x 20 figurinhas
+  TEAMS.forEach(([team,prefix])=>{
+    for(let pos=1;pos<=20;pos++){
+      const code=prefix+pos;
+      list.push({
+        code, team, prefix, shortNum:String(pos), sortNum:pos,
+        name: pos===1 ? "Escudo - "+team : (pos===13 ? "Foto oficial - "+team : team+" - figurinha "+pos),
+        type: pos===1 ? "Escudo" : (pos===13 ? "Foto Oficial" : "Jogador"),
+        special: pos===1, owned:false, duplicates:0, favorite:false, notes:"",
+      });
+    }
+  });
+  return list;
+}
+
+// Conjunto de códigos válidos (para o parser)
+const ALBUM_CODES = new Set(buildInitialAlbum().map(s=>s.code));
+
+function sectionEmoji(s){
+  if(s.type==="Escudo") return "🛡️";
+  if(s.type==="Foto Oficial") return "👥";
+  if(s.type==="Museu") return "🏛️";
+  if(s.type==="Especial"||s.type==="Página inicial") return "✨";
+  return FLAG_BY_TEAM[s.team]||"⚽";
+}
+
+/* ============================================================
+   2) ESTADO / LOCALSTORAGE
+   ============================================================ */
+
+const STORAGE_KEY = "pedro_album_v2";
+const OLD_KEY     = "pedro_album_copa_2026_980_v1"; // app antigo (React)
+
+let album = buildInitialAlbum();      // array de figurinhas (fonte da verdade)
+let byCode = indexByCode(album);      // código -> figurinha
+let lastChangeAt = null;              // data da última alteração
+let undoSnapshot = null;              // {state, label} para desfazer
+
+// UI state
+let ui = { team:"Todos", status:"todos", query:"", compact:false };
+
+function indexByCode(list){
+  const m=new Map(); list.forEach(s=>m.set(s.code,s)); return m;
+}
+
+// Aplica um "state" (formato V3) sobre um álbum base
+function applyState(baseAlbum, state){
+  const idx = indexByCode(baseAlbum);
+  (state.owned||[]).forEach(c=>{ const s=idx.get(c); if(s) s.owned=true; });
+  const dups = state.duplicates||{};
+  Object.keys(dups).forEach(c=>{ const s=idx.get(c); if(s){ s.duplicates=Number(dups[c])||0; if(s.duplicates>0) s.owned=true; }});
+  (state.favorites||[]).forEach(c=>{ const s=idx.get(c); if(s) s.favorite=true; });
+  const notes = state.notes||{};
+  Object.keys(notes).forEach(c=>{ const s=idx.get(c); if(s) s.notes=String(notes[c]||""); });
+  return baseAlbum;
+}
+
+// Extrai o "state" (V3) a partir do álbum atual
+function albumToState(list){
+  const owned=[], favorites=[], duplicates={}, notes={};
+  list.forEach(s=>{
+    if(s.owned) owned.push(s.code);
+    if(s.favorite) favorites.push(s.code);
+    if(s.duplicates>0) duplicates[s.code]=s.duplicates;
+    if(s.notes) notes[s.code]=s.notes;
+  });
+  return {owned,duplicates,favorites,notes};
+}
+
+// Snapshot completo (para localStorage e para desfazer)
+function snapshot(){
+  return { ...albumToState(album), lastChangeAt };
+}
+
+function saveLocal(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      app:"Album Copa 2026 Pedro", version:"V3",
+      savedAt:new Date().toISOString(),
+      lastChangeAt,
+      ...albumToState(album),
+    }));
+  }catch(e){
+    showToast("⚠️ Não consegui salvar neste navegador.");
+  }
+}
+
+function loadLocal(){
+  try{
+    let raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      album = applyState(buildInitialAlbum(), normalizeAnyBackup(parsed));
+      lastChangeAt = parsed.lastChangeAt || null;
+      byCode = indexByCode(album);
+      return;
+    }
+    // Migração do app antigo (React)
+    raw = localStorage.getItem(OLD_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw); // era um array de stickers
+      album = applyState(buildInitialAlbum(), normalizeAnyBackup({stickers:parsed}));
+      byCode = indexByCode(album);
+      markChanged();
+      return;
+    }
+  }catch(e){ /* começa limpo */ }
+  album = buildInitialAlbum();
+  byCode = indexByCode(album);
+}
+
+function markChanged(){
+  lastChangeAt = new Date().toISOString();
+}
+
+// Aplica mudança + salva + re-renderiza
+function commit(){
+  markChanged();
+  saveLocal();
+  renderAll();
+}
+
+/* ============================================================
+   3) BACKUP / IMPORT / EXPORT
+   ============================================================ */
+
+// Normaliza QUALQUER backup para o "state" V3 interno.
+// Aceita: V3 novo, 980-compact-v2, e array de stickers.
+function normalizeAnyBackup(parsed){
+  if(!parsed || typeof parsed!=="object") throw new Error("Backup inválido");
+
+  // Formato V3 novo (owned/duplicates/favorites/notes)
+  if(Array.isArray(parsed.owned) || parsed.duplicates || parsed.favorites){
+    return {
+      owned: Array.isArray(parsed.owned)?parsed.owned:[],
+      duplicates: (parsed.duplicates && typeof parsed.duplicates==="object" && !Array.isArray(parsed.duplicates)) ? parsed.duplicates : dupArrayToMap(parsed.duplicates),
+      favorites: Array.isArray(parsed.favorites)?parsed.favorites:[],
+      notes: (parsed.notes && typeof parsed.notes==="object" && !Array.isArray(parsed.notes)) ? parsed.notes : {},
+    };
+  }
+
+  // Formato antigo compacto: { v:"980-compact-v2", marked:[{c,o,d,f,n}] }
+  if(parsed.v==="980-compact-v2" && Array.isArray(parsed.marked)){
+    const st={owned:[],duplicates:{},favorites:[],notes:{}};
+    parsed.marked.forEach(it=>{
+      const c=it.c; if(!c) return;
+      if(it.o) st.owned.push(c);
+      if(Number(it.d)>0) st.duplicates[c]=Number(it.d);
+      if(it.f) st.favorites.push(c);
+      if(it.n) st.notes[c]=it.n;
+    });
+    return st;
+  }
+
+  // Formato antigo: { stickers:[{code,owned,duplicates,favorite,notes}] }
+  if(Array.isArray(parsed.stickers)){
+    const st={owned:[],duplicates:{},favorites:[],notes:{}};
+    parsed.stickers.forEach(s=>{
+      const c=s.code||s.id; if(!c) return;
+      if(s.owned) st.owned.push(c);
+      if(Number(s.duplicates)>0) st.duplicates[c]=Number(s.duplicates);
+      if(s.favorite) st.favorites.push(c);
+      if(s.notes) st.notes[c]=s.notes;
+    });
+    return st;
+  }
+
+  // Array puro de stickers
+  if(Array.isArray(parsed)){
+    return normalizeAnyBackup({stickers:parsed});
+  }
+
+  throw new Error("Backup inválido");
+}
+
+function dupArrayToMap(d){
+  const m={};
+  if(Array.isArray(d)) d.forEach(it=>{ if(it&&it.code) m[it.code]=Number(it.count||it.d||0); });
+  return m;
+}
+
+// Cria o backup V3 limpo
+function createBackupV3(){
+  const st = albumToState(album);
+  return {
+    app:"Album Copa 2026 Pedro",
+    version:"V3",
+    exportedAt:new Date().toISOString(),
+    owned: st.owned,
+    duplicates: st.duplicates,
+    favorites: st.favorites,
+    notes: st.notes,
+  };
+}
+
+/* ============================================================
+   4) PARSER DE CÓDIGOS
+   ============================================================ */
+
+// Recebe texto livre e devolve { recognized:[codes...], unknown:[tokens...] }
+function parseCodes(text){
+  const recognized=[], unknown=[];
+  if(!text) return {recognized,unknown};
+
+  // Normaliza: maiúsculas, separadores (: , ;) viram espaço, colapsa espaços
+  const cleaned = text.toUpperCase().replace(/[:,;|\/\n\t]+/g," ").replace(/\s+/g," ").trim();
+  if(!cleaned) return {recognized,unknown};
+
+  const tokens = cleaned.split(" ");
+  let prefix=""; // contexto atual (ex.: BRA, FWC)
+
+  function push(code, original){
+    if(ALBUM_CODES.has(code)) recognized.push(code);
+    else unknown.push(original);
+  }
+
+  tokens.forEach(tok=>{
+    if(!tok) return;
+
+    // Código especial "00"
+    if(tok==="00"){ recognized.push("00"); return; }
+
+    let m;
+    // prefixo + número juntos: BRA5, FWC12
+    if((m=tok.match(/^([A-Z]+)(\d+)$/))){
+      prefix=m[1];
+      push(m[1]+String(Number(m[2])), tok);
+      return;
+    }
+    // só letras: define o contexto (BRA, FWC...)
+    if((m=tok.match(/^([A-Z]+)$/))){
+      if(KNOWN_PREFIXES.has(m[1])) prefix=m[1];
+      else unknown.push(tok);
+      return;
+    }
+    // só número: usa o contexto atual
+    if((m=tok.match(/^(\d+)$/))){
+      if(prefix) push(prefix+String(Number(m[1])), prefix+" "+tok);
+      else unknown.push(tok);
+      return;
+    }
+    // qualquer outra coisa
+    unknown.push(tok);
+  });
+
+  return {recognized,unknown};
+}
+
+/* ============================================================
+   5) MODO PACOTINHO
+   ============================================================ */
+
+function processPacket(){
+  const text = document.getElementById("packetInput").value;
+  const {recognized,unknown} = parseCodes(text);
+
+  if(recognized.length===0 && unknown.length===0){
+    document.getElementById("packetResult").innerHTML =
+      '<div class="result"><span class="warn">Digite alguns códigos primeiro.</span></div>';
+    return;
+  }
+
+  // Salva snapshot para desfazer
+  setUndo("processar pacotinho");
+
+  let novas=0, repetidas=0;
+  recognized.forEach(code=>{
+    const s=byCode.get(code);
+    if(!s) return;
+    if(!s.owned){ s.owned=true; novas++; }
+    else { s.duplicates++; repetidas++; }
+  });
+
+  commit();
+
+  const uniqUnknown=[...new Set(unknown)];
+  let html='<div class="result"><h4>📦 Resultado do pacotinho</h4>';
+  html+='<div class="chip-line ok">✅ Novas figurinhas: '+novas+'</div>';
+  html+='<div class="chip-line warn">🔁 Repetidas adicionadas: '+repetidas+'</div>';
+  if(uniqUnknown.length){
+    html+='<div class="chip-line bad">❓ Não reconhecidos: '+escapeHtml(uniqUnknown.join(", "))+'</div>';
+  }
+  html+='</div>';
+  document.getElementById("packetResult").innerHTML=html;
+}
+
+/* ============================================================
+   6) COMPARADOR DE TROCAS
+   ============================================================ */
+
+function compareTrade(){
+  const a = parseCodes(document.getElementById("friendNeeds").value);  // amigo precisa
+  const b = parseCodes(document.getElementById("friendOffers").value); // amigo oferece
+
+  const needs = new Set(a.recognized);
+  const offers = new Set(b.recognized);
+
+  // Repetidas do Pedro que servem para o amigo
+  const pedroDup = new Set(album.filter(s=>s.duplicates>0).map(s=>s.code));
+  const servem = [...needs].filter(c=>pedroDup.has(c));
+
+  // Figurinhas do amigo que faltam para o Pedro
+  const pedroMissing = new Set(album.filter(s=>!s.owned).map(s=>s.code));
+  const faltamPedro = [...offers].filter(c=>pedroMissing.has(c));
+
+  // Troca sugerida (pares)
+  const n = Math.min(servem.length, faltamPedro.length);
+  const pares=[];
+  for(let i=0;i<n;i++) pares.push([servem[i], faltamPedro[i]]);
+
+  const unknown=[...new Set([...a.unknown, ...b.unknown])];
+
+  let html='<div class="result"><h4>🤝 Resultado da troca</h4>';
+  html+='<div class="chip-line ok">🎁 Repetidas do Pedro que servem ('+servem.length+'): '+(servem.length?escapeHtml(servem.join(", ")):"nenhuma")+'</div>';
+  html+='<div class="chip-line ok">⭐ Do amigo que faltam ao Pedro ('+faltamPedro.length+'): '+(faltamPedro.length?escapeHtml(faltamPedro.join(", ")):"nenhuma")+'</div>';
+  if(pares.length){
+    html+='<div class="chip-line"><b>Troca sugerida:</b><br>'+
+      pares.map(p=>"Pedro dá <b>"+p[0]+"</b> ↔ recebe <b>"+p[1]+"</b>").join("<br>")+'</div>';
+  }else{
+    html+='<div class="chip-line warn">Sem troca casada por enquanto.</div>';
+  }
+  if(unknown.length) html+='<div class="chip-line bad">❓ Não reconhecidos: '+escapeHtml(unknown.join(", "))+'</div>';
+
+  // Mensagem para WhatsApp
+  const msg = buildTradeMessage(servem, faltamPedro);
+  html+='<div class="btn-row" style="margin-top:10px">'+
+        '<button class="btn-verde" data-action="copy-trade-msg">Copiar mensagem do WhatsApp</button></div>';
+  html+='</div>';
+
+  document.getElementById("tradeResult").innerHTML=html;
+  document.getElementById("tradeResult").dataset.msg = msg;
+}
+
+function buildTradeMessage(servem, faltam){
+  let m="Oi! 👋 Sobre as figurinhas da Copa 2026:\n\n";
+  if(servem.length) m+="✅ Tenho repetidas que você precisa: "+servem.join(", ")+"\n\n";
+  else m+="✅ No momento não tenho repetidas que você precisa.\n\n";
+  if(faltam.length) m+="⭐ Me faltam estas que você tem: "+faltam.join(", ")+"\n\n";
+  else m+="⭐ Você não tem nenhuma que me falta agora.\n\n";
+  m+="Bora trocar? 🤝";
+  return m;
+}
+
+/* ============================================================
+   7) LISTAS EM TEXTO (agrupadas por seleção)
+   ============================================================ */
+
+// Ordem dos grupos: FWC primeiro, depois times por página
+function groupOrder(){
+  return ["FWC", ...TEAMS.map(t=>t[1])];
+}
+function groupHeader(prefix){
+  if(prefix==="FWC") return "FWC 🏆";
+  const name = TEAM_BY_PREFIX[prefix];
+  return prefix+" "+(FLAG_BY_TEAM[name]||"🏳️");
+}
+
+// Lista de faltantes agrupada
+function buildMissingText(){
+  return buildGroupedText(album.filter(s=>!s.owned), false);
+}
+// Lista de repetidas agrupada (com xN)
+function buildDupText(){
+  return buildGroupedText(album.filter(s=>s.duplicates>0), true);
+}
+
+function buildGroupedText(items, withCount){
+  const groups={};
+  items.forEach(s=>{
+    (groups[s.prefix]=groups[s.prefix]||[]).push(s);
+  });
+  const lines=[];
+  groupOrder().forEach(prefix=>{
+    const list=groups[prefix];
+    if(!list||!list.length) return;
+    list.sort((x,y)=>x.sortNum-y.sortNum);
+    const parts=list.map(s=> withCount ? (s.shortNum+" x"+s.duplicates) : s.shortNum);
+    lines.push(groupHeader(prefix)+": "+parts.join(", "));
+  });
+  return lines.join("\n");
+}
+
+function buildFullSummary(){
+  const st=computeStats();
+  let t="🏆 ÁLBUM DA COPA 2026 DO PEDRO\n";
+  t+="Progresso: "+st.owned+"/"+st.total+" ("+st.pct+"%)\n";
+  t+="Repetidas: "+st.duplicates+" · Seleções completas: "+st.completedTeams+"/48\n\n";
+  t+="📝 FALTAM:\n"+(buildMissingText()||"Nenhuma! Álbum completo 🎉")+"\n\n";
+  t+="🎁 REPETIDAS:\n"+(buildDupText()||"Nenhuma repetida ainda.");
+  return t;
+}
+
+/* ============================================================
+   8) SEGURANÇA / DESFAZER
+   ============================================================ */
+
+function setUndo(label){
+  undoSnapshot = { state: snapshot(), label };
+  const btn=document.getElementById("undoBtn");
+  btn.disabled=false;
+  btn.textContent="↩️ Desfazer: "+label;
+}
+
+function doUndo(){
+  if(!undoSnapshot) return;
+  const snap = undoSnapshot.state;
+  album = applyState(buildInitialAlbum(), snap);
+  byCode = indexByCode(album);
+  lastChangeAt = snap.lastChangeAt || new Date().toISOString();
+  undoSnapshot = null;
+  const btn=document.getElementById("undoBtn");
+  btn.disabled=true; btn.textContent="↩️ Desfazer última ação";
+  saveLocal(); renderAll();
+  showToast("Ação desfeita.");
+}
+
+/* ============================================================
+   9) ESTATÍSTICAS
+   ============================================================ */
+
+function computeStats(){
+  const total=album.length;
+  const owned=album.filter(s=>s.owned).length;
+  const missing=total-owned;
+  const duplicates=album.reduce((a,s)=>a+s.duplicates,0);
+  const specialTotal=album.filter(s=>s.special).length;
+  const specialOwned=album.filter(s=>s.special&&s.owned).length;
+  let completedTeams=0;
+  TEAMS.forEach(([team])=>{
+    const items=album.filter(s=>s.team===team);
+    if(items.length && items.every(s=>s.owned)) completedTeams++;
+  });
+  const pct=Math.round((owned/total)*100);
+  return {total,owned,missing,duplicates,specialTotal,specialOwned,completedTeams,pct};
+}
+
+function missionText(st){
+  if(st.pct===100) return "🏆 Campeão! O álbum está completo!";
+  if(st.owned===0) return "Missão 1: marque as primeiras 5 figurinhas do Pedro.";
+  if(st.completedTeams===0) return "Missão: complete a primeira seleção.";
+  if(st.specialOwned<st.specialTotal) return "Missão: encontre mais uma figurinha especial ✨.";
+  return "Missão: trocar repetidas por figurinhas que faltam 🤝.";
+}
+
+/* ============================================================
+   10) RENDERIZAÇÃO
+   ============================================================ */
+
+function renderAll(){
+  renderStats();
+  renderProgress();
+  renderLists();
+  renderMap();
+  renderGrid();
+  renderLastChange();
+}
+
+function renderStats(){
+  const s=computeStats();
+  const cards=[
+    ["Tenho","✅",s.owned],
+    ["Faltam","⭕",s.missing],
+    ["Repetidas","🔁",s.duplicates],
+    ["Especiais","✨",s.specialOwned+"/"+s.specialTotal],
+    ["Seleções completas","🛡️",s.completedTeams+"/48"],
+    ["Completo","🏅",s.pct+"%"],
+  ];
+  document.getElementById("stats").innerHTML = cards.map(c=>
+    '<div class="stat"><div class="lbl">'+c[1]+' '+c[0]+'</div><div class="val">'+c[2]+'</div></div>'
+  ).join("");
+}
+
+function renderProgress(){
+  const s=computeStats();
+  document.getElementById("progressBar").style.width=s.pct+"%";
+  document.getElementById("progressTxt").textContent=s.owned+" de "+s.total;
+  document.getElementById("missao").textContent=missionText(s);
+}
+
+function renderLists(){
+  document.getElementById("missingList").textContent = buildMissingText() || "Nenhuma. Álbum completo! 🎉";
+  document.getElementById("dupList").textContent = buildDupText() || "Ainda não há repetidas.";
+}
+
+function renderMap(){
+  const rows=[];
+  // Abertura/Especiais
+  const opening=album.filter(s=>s.team==="FIFA World Cup");
+  const oOwned=opening.filter(s=>s.owned).length;
+  rows.push({
+    team:"FIFA World Cup", label:"🏆 Especiais / Abertura", page:"",
+    owned:oOwned, total:opening.length,
+    missing:opening.filter(s=>!s.owned).map(s=>s.code),
+    pct:Math.round((oOwned/opening.length)*100),
+  });
+  TEAMS.forEach(([team,prefix,page,flag])=>{
+    const items=album.filter(s=>s.team===team);
+    const owned=items.filter(s=>s.owned).length;
+    rows.push({
+      team, label:flag+" "+team, page,
+      owned, total:items.length,
+      missing:items.filter(s=>!s.owned).map(s=>s.code),
+      pct:Math.round((owned/items.length)*100),
+    });
+  });
+  // Ordena por menor progresso primeiro
+  rows.sort((a,b)=>{
+    if(a.pct!==b.pct) return a.pct-b.pct;
+    if(a.team==="FIFA World Cup") return -1;
+    if(b.team==="FIFA World Cup") return 1;
+    return (a.page||0)-(b.page||0);
+  });
+
+  document.getElementById("mapBody").innerHTML = rows.map(r=>{
+    const preview = r.missing.length===0 ? "Completa ✅" :
+      (r.missing.slice(0,8).join(", ") + (r.missing.length>8 ? " +"+(r.missing.length-8) : ""));
+    return '<tr class="row" data-team="'+escapeAttr(r.team)+'">'+
+      '<td><b>'+r.label+'</b></td>'+
+      '<td>'+(r.page?("pág. "+r.page):"-")+'</td>'+
+      '<td><div class="bar-cell"><div class="mini-bar"><div style="width:'+r.pct+'%"></div></div><b>'+r.pct+'%</b></div></td>'+
+      '<td><b>'+r.owned+'/'+r.total+'</b></td>'+
+      '<td style="font-size:.8rem;color:var(--texto-suave)">'+escapeHtml(preview)+'</td>'+
+    '</tr>';
+  }).join("");
+}
+
+function getFiltered(){
+  const q=ui.query.trim().toLowerCase();
+  return album.filter(s=>{
+    const hay=(s.code+" "+s.name+" "+s.team+" "+s.type).toLowerCase();
+    const okQ = q==="" || hay.includes(q);
+    const okTeam = ui.team==="Todos" || s.team===ui.team;
+    const okStatus =
+      ui.status==="todos" ||
+      (ui.status==="tenho" && s.owned) ||
+      (ui.status==="faltam" && !s.owned) ||
+      (ui.status==="repetidas" && s.duplicates>0) ||
+      (ui.status==="especiais" && s.special) ||
+      (ui.status==="favoritas" && s.favorite);
+    return okQ && okTeam && okStatus;
+  });
+}
+
+function renderGrid(){
+  const list=getFiltered();
+  const grid=document.getElementById("grid");
+  const empty=document.getElementById("emptyState");
+  document.getElementById("countInfo").textContent = list.length+" figurinha(s)";
+
+  if(list.length===0){ grid.innerHTML=""; empty.style.display="block"; return; }
+  empty.style.display="none";
+  grid.className = "grid"+(ui.compact?" compact":"");
+
+  if(ui.compact){
+    grid.innerHTML = list.map(s=>
+      '<button class="fig mini'+(s.owned?" owned":"")+'" data-action="toggle" data-code="'+s.code+'">'+
+        '<div class="code">'+s.code+'</div>'+
+        '<div class="team">'+(FLAG_BY_TEAM[s.team]||"⚽")+' '+escapeHtml(s.team)+'</div>'+
+      '</button>'
+    ).join("");
+    return;
+  }
+
+  grid.innerHTML = list.map(s=>
+    '<div class="fig'+(s.owned?" owned":"")+'">'+
+      '<div class="top">'+
+        '<div><div class="code">'+s.code+'</div>'+
+        '<div class="team">'+(FLAG_BY_TEAM[s.team]||"⚽")+' '+escapeHtml(s.team)+'</div></div>'+
+        '<button class="star'+(s.favorite?" on":"")+'" data-action="fav" data-code="'+s.code+'" aria-label="Favoritar">'+(s.favorite?"★":"☆")+'</button>'+
+      '</div>'+
+      '<div class="art"><div><div class="emo">'+sectionEmoji(s)+'</div>'+
+        '<div class="nm">'+escapeHtml(s.name)+'</div><div class="tp">'+escapeHtml(s.type)+'</div></div></div>'+
+      '<button class="'+(s.owned?"btn-verde":"btn-ghost")+'" data-action="toggle" data-code="'+s.code+'" style="width:100%">'+(s.owned?"✓ Tenho":"Marcar")+'</button>'+
+      '<div class="dup-row">'+
+        '<button class="dup-btn" data-action="dup-minus" data-code="'+s.code+'">−</button>'+
+        '<div class="dup-val"><div class="l">Repetidas</div><div class="n">'+s.duplicates+'</div></div>'+
+        '<button class="dup-btn" data-action="dup-plus" data-code="'+s.code+'">+</button>'+
+      '</div>'+
+    '</div>'
+  ).join("");
+}
+
+function renderLastChange(){
+  const el=document.getElementById("lastChange");
+  if(!lastChangeAt){ el.textContent=""; return; }
+  const d=new Date(lastChangeAt);
+  if(isNaN(d)){ el.textContent=""; return; }
+  el.textContent="Última alteração: "+d.toLocaleString("pt-BR");
+}
+
+function renderTeamFilter(){
+  const sel=document.getElementById("teamFilter");
+  const opts=['<option value="Todos">Todos os times</option>',
+              '<option value="FIFA World Cup">🏆 FIFA World Cup</option>'];
+  TEAMS.forEach(([team,prefix,page,flag])=>{
+    opts.push('<option value="'+escapeAttr(team)+'">'+flag+' '+escapeHtml(team)+' (pág. '+page+')</option>');
+  });
+  sel.innerHTML=opts.join("");
+}
+
+/* ============================================================
+   11) EVENTOS
+   ============================================================ */
+
+function findCode(code){ return byCode.get(code); }
+
+// Delegação de cliques para a grade e tabela
+document.addEventListener("click", function(ev){
+  const el = ev.target.closest("[data-action]");
+  if(!el) return;
+  const action = el.getAttribute("data-action");
+  const code = el.getAttribute("data-code");
+
+  switch(action){
+    case "toggle": { const s=findCode(code); if(s){ s.owned=!s.owned; commit(); } break; }
+    case "fav": { const s=findCode(code); if(s){ s.favorite=!s.favorite; commit(); } break; }
+    case "dup-plus": { const s=findCode(code); if(s){ s.owned=true; s.duplicates++; commit(); } break; }
+    case "dup-minus": { const s=findCode(code); if(s){ s.duplicates=Math.max(0,s.duplicates-1); commit(); } break; }
+
+    case "mark-visible": markVisible(); break;
+    case "toggle-compact": ui.compact=!ui.compact;
+      document.getElementById("modeBtn").textContent = ui.compact ? "🃏 Ver cards" : "⚡ Modo rápido";
+      renderGrid(); break;
+
+    case "process-packet": processPacket(); break;
+    case "clear-packet": document.getElementById("packetInput").value=""; document.getElementById("packetResult").innerHTML=""; break;
+
+    case "compare-trade": compareTrade(); break;
+    case "clear-trade":
+      document.getElementById("friendNeeds").value="";
+      document.getElementById("friendOffers").value="";
+      document.getElementById("tradeResult").innerHTML=""; break;
+    case "copy-trade-msg":
+      copyText(document.getElementById("tradeResult").dataset.msg||"", "Mensagem copiada!"); break;
+
+    case "copy-missing": copyText(buildMissingText()||"Nenhuma faltante.","Faltantes copiados!"); break;
+    case "copy-dups": copyText(buildDupText()||"Nenhuma repetida.","Repetidas copiadas!"); break;
+    case "copy-summary": copyText(buildFullSummary(),"Resumo copiado!"); break;
+
+    case "export-backup": showBackup(); break;
+    case "export-file": exportFile(); break;
+    case "copy-backup": copyText(document.getElementById("backupText").value,"Backup copiado!"); break;
+    case "hide-backup": document.getElementById("backupBox").style.display="none"; break;
+    case "restore-text": restoreFromText(); break;
+
+    case "ask-reset": askReset(); break;
+    case "undo": doUndo(); break;
+
+    case "cancel-confirm": hideConfirm(); break;
+    case "close-copy": document.getElementById("copyOverlay").classList.remove("show"); break;
+
+    default: break;
+  }
+});
+
+// Linha do mapa: foca na seleção e mostra faltantes
+document.getElementById("mapBody").addEventListener("click", function(ev){
+  const row=ev.target.closest("tr.row");
+  if(!row) return;
+  const team=row.getAttribute("data-team");
+  ui.team=team; ui.status="faltam"; ui.query="";
+  document.getElementById("teamFilter").value=team;
+  document.getElementById("statusFilter").value="faltam";
+  document.getElementById("search").value="";
+  renderGrid();
+  document.getElementById("grid").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+// Filtros
+document.getElementById("search").addEventListener("input", e=>{ ui.query=e.target.value; renderGrid(); });
+document.getElementById("teamFilter").addEventListener("change", e=>{ ui.team=e.target.value; renderGrid(); });
+document.getElementById("statusFilter").addEventListener("change", e=>{ ui.status=e.target.value; renderGrid(); });
+
+// Importar arquivo
+document.getElementById("importFile").addEventListener("change", function(e){
+  const file=e.target.files && e.target.files[0];
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=function(){
+    try{
+      const parsed=JSON.parse(String(reader.result));
+      const st=normalizeAnyBackup(parsed);
+      setUndo("restaurar backup");
+      album=applyState(buildInitialAlbum(), st);
+      byCode=indexByCode(album);
+      commit();
+      showToast("✅ Backup importado!");
+    }catch(err){
+      showToast("⚠️ Arquivo inválido. Use o JSON do backup.");
+    }
+  };
+  reader.readAsText(file);
+  e.target.value="";
+});
+
+function markVisible(){
+  const list=getFiltered();
+  if(list.length===0){ showToast("Nada visível para marcar."); return; }
+  setUndo("marcar visíveis");
+  list.forEach(s=>{ s.owned=true; });
+  commit();
+  showToast("✅ "+list.length+" marcada(s) como 'tenho'.");
+}
+
+function showBackup(){
+  const text=JSON.stringify(createBackupV3());
+  document.getElementById("backupText").value=text;
+  const box=document.getElementById("backupBox");
+  box.style.display="block";
+  box.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function exportFile(){
+  try{
+    const text=JSON.stringify(createBackupV3(),null,2);
+    const blob=new Blob([text],{type:"application/json"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    a.href=url;
+    a.download="album-pedro-backup-"+new Date().toISOString().slice(0,10)+".json";
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+    showToast("📥 Arquivo gerado.");
+  }catch(e){
+    // No iPad pode falhar — mostra o backup em texto como alternativa
+    showBackup();
+    showToast("No iPad, copie o backup em texto.");
+  }
+}
+
+function restoreFromText(){
+  const raw=document.getElementById("restoreText").value.trim();
+  if(!raw){ showToast("Cole o texto do backup primeiro."); return; }
+  try{
+    const parsed=JSON.parse(raw);
+    const st=normalizeAnyBackup(parsed);
+    setUndo("restaurar backup");
+    album=applyState(buildInitialAlbum(), st);
+    byCode=indexByCode(album);
+    commit();
+    document.getElementById("restoreText").value="";
+    showToast("✅ Backup restaurado!");
+  }catch(e){
+    showToast("⚠️ Não consegui ler. Cole o texto completo do backup.");
+  }
+}
+
+/* ---- Confirmação de zerar ---- */
+function askReset(){
+  showConfirm(
+    "Zerar o álbum?",
+    "Isso apaga TODAS as figurinhas marcadas, repetidas e favoritas. Faça um backup antes se quiser guardar. Dá para desfazer logo depois.",
+    function(){
+      setUndo("zerar");
+      album=buildInitialAlbum();
+      byCode=indexByCode(album);
+      commit();
+      hideConfirm();
+      showToast("Álbum zerado. Use 'Desfazer' se foi sem querer.");
+    }
+  );
+}
+
+function showConfirm(title,msg,onOk){
+  document.getElementById("confirmTitle").textContent=title;
+  document.getElementById("confirmMsg").textContent=msg;
+  const ok=document.getElementById("confirmOk");
+  const fresh=ok.cloneNode(true); // remove listeners antigos
+  ok.parentNode.replaceChild(fresh,ok);
+  fresh.addEventListener("click",onOk);
+  document.getElementById("confirmOverlay").classList.add("show");
+}
+function hideConfirm(){ document.getElementById("confirmOverlay").classList.remove("show"); }
+
+/* ============================================================
+   12) UTILITÁRIOS (copiar, toast, escape)
+   ============================================================ */
+
+// Copia com fallback para Safari/iPad
+function copyText(text, okMsg){
+  if(!text){ showToast("Nada para copiar."); return; }
+  let done=false;
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(
+        ()=>showToast(okMsg||"Copiado!"),
+        ()=>copyFallback(text)
+      );
+      done=true;
+    }
+  }catch(e){ done=false; }
+  if(!done) copyFallback(text);
+}
+
+function copyFallback(text){
+  // Tenta execCommand; se falhar, mostra textarea para copiar manual
+  try{
+    const ta=document.createElement("textarea");
+    ta.value=text;
+    ta.style.position="fixed"; ta.style.top="-1000px";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0,text.length);
+    const ok=document.execCommand("copy");
+    document.body.removeChild(ta);
+    if(ok){ showToast("Copiado!"); return; }
+  }catch(e){}
+  // Último recurso: modal com textarea selecionável
+  document.getElementById("copyFallbackText").value=text;
+  document.getElementById("copyOverlay").classList.add("show");
+  setTimeout(()=>{
+    const t=document.getElementById("copyFallbackText");
+    t.focus(); t.select();
+  },100);
+}
+
+let toastTimer=null;
+function showToast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove("show"),2600);
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function escapeAttr(s){ return escapeHtml(s); }
+
+/* ============================================================
+   13) INICIALIZAÇÃO
+   ============================================================ */
+(function init(){
+  loadLocal();
+  renderTeamFilter();
+  renderAll();
+})();
+</script>
+</body>
+</html>
