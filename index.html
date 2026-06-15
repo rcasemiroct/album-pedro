@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Álbum do Pedro" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="mobile-web-app-capable" content="yes" />
 <meta name="theme-color" content="#0a7d3c" />
 <title>Álbum da Copa 2026 do Pedro — V2</title>
+<!-- PWA: ícone na tela inicial + manifesto (usados quando hospedado; ignorados ao abrir o arquivo local) -->
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icon-180.png" />
+<link rel="icon" type="image/png" href="icon-192.png" />
 <style>
 /* ============================================================
    ÁLBUM DA COPA 2026 DO PEDRO — V2
@@ -1317,6 +1323,13 @@ function escapeAttr(s){ return escapeHtml(s); }
   loadLocal();
   renderTeamFilter();
   renderAll();
+
+  // Service Worker: faz o app abrir offline (só quando hospedado em https, não em arquivo local)
+  if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("sw.js").catch(function(){ /* sem problema: segue funcionando online */ });
+    });
+  }
 })();
 </script>
 </body>
